@@ -1,0 +1,21 @@
+Smart Campus Bus Tracker and Route Optimizer
+System Report
+============================================
+
+Total stops: 6
+Total routes: 6
+Total buses: 3
+Total schedules: 3
+
+Most crowded stop: none (all queues are empty)
+
+Delayed routes:
+  none
+
+Peak-hour schedules: 2
+
+Capacity summary:
+  No passengers are waiting right now.
+
+Optimization recommendations:
+  - Peak-hour service is active. Run buses more often in peak hours.

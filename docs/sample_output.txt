@@ -1,0 +1,217 @@
+Smart Campus Bus Tracker and Route Optimizer
+Sample Console Output
+============================================
+
+This file shows real console output captured from the final program.
+The program was built with:
+    g++ -std=c++17 *.cpp -o campus_tracker
+
+--------------------------------------------
+1. Program start and Main Menu
+--------------------------------------------
+==================================================
+   Smart Campus Bus Tracker and Route Optimizer
+==================================================
+Tip: Use Load Data or open Admin Mode and Seed Sample Data to begin.
+
+===== Main Menu =====
+1. Admin Mode
+2. Student Mode
+3. Load Data
+4. Save Data
+5. Generate Report
+6. Exit
+Enter choice:
+
+--------------------------------------------
+2. Admin Menu
+--------------------------------------------
+--- Admin Mode ---
+1. Seed Sample Data
+2. Add Stop
+3. Display Stops
+4. Add Bus
+5. Display Buses
+6. Add Route
+7. Display Routes
+8. Add Schedule
+9. Display Schedules
+10. Add Passenger to Stop Queue
+11. Board Passenger from Stop Queue
+12. Display Passenger Queues
+13. Apply Emergency Delay to Route
+14. Clear Emergency Delay
+15. Display Peak-Hour Schedules
+16. Show Capacity Alert
+17. Display Most Crowded Stop
+18. Show Optimization Recommendation
+19. Back to Main Menu
+Enter choice:
+
+--------------------------------------------
+3. Student Menu
+--------------------------------------------
+--- Student Mode ---
+1. Display Stops
+2. Display Routes
+3. Display Buses
+4. Display Schedules
+5. Find Shortest Route
+6. Display Passenger Queues
+7. Display Peak-Hour Schedules
+8. Show Capacity Alert
+9. Display Most Crowded Stop
+10. Show Optimization Recommendation
+11. Back to Main Menu
+Enter choice:
+
+--------------------------------------------
+4. Seed Sample Data (Admin option 1)
+--------------------------------------------
+Sample data loaded.
+
+Display Stops (Admin option 3):
+--- Stops (6) ---
+Stop Id: 1, Name: Main Gate, Waiting: 0
+Stop Id: 2, Name: Library, Waiting: 0
+Stop Id: 3, Name: Cafeteria, Waiting: 0
+Stop Id: 4, Name: Dormitory, Waiting: 0
+Stop Id: 5, Name: Engineering Building, Waiting: 0
+Stop Id: 6, Name: Admin Building, Waiting: 0
+
+Display Routes (Admin option 7):
+--- Routes (6) ---
+Route Id: 1, Name: Main Gate to Library, From: 1, To: 2, Distance: 1.2 km, Time: 5 min, Delay: 0 min, Weight: 5 min, Flow: 0
+Route Id: 2, Name: Library to Cafeteria, From: 2, To: 3, Distance: 0.8 km, Time: 3 min, Delay: 0 min, Weight: 3 min, Flow: 0
+Route Id: 3, Name: Cafeteria to Dormitory, From: 3, To: 4, Distance: 1.5 km, Time: 6 min, Delay: 0 min, Weight: 6 min, Flow: 0
+Route Id: 4, Name: Main Gate to Admin Building, From: 1, To: 6, Distance: 1.8 km, Time: 7 min, Delay: 0 min, Weight: 7 min, Flow: 0
+Route Id: 5, Name: Admin Building to Dormitory, From: 6, To: 4, Distance: 2.3 km, Time: 9 min, Delay: 0 min, Weight: 9 min, Flow: 0
+Route Id: 6, Name: Library to Engineering Building, From: 2, To: 5, Distance: 1 km, Time: 4 min, Delay: 0 min, Weight: 4 min, Flow: 0
+
+Display Buses (Admin option 5):
+--- Buses (3) ---
+Type: Bus, Id: 1, Plate: BUS-A1, Capacity: 30, Onboard: 0, Route: 1, Usage: 0%
+Type: Bus, Id: 2, Plate: BUS-B2, Capacity: 25, Onboard: 0, Route: 2, Usage: 0%
+Type: Bus, Id: 3, Plate: BUS-C3, Capacity: 40, Onboard: 0, Route: 3, Usage: 0%
+
+Display Schedules (Admin option 9):
+--- Schedules (3) ---
+Schedule Id: 1, Route: 1, Bus: 1, Departure: 08:30, Arrival: 08:50, Peak: Yes
+Schedule Id: 2, Route: 2, Bus: 2, Departure: 12:00, Arrival: 12:20, Peak: No
+Schedule Id: 3, Route: 3, Bus: 3, Departure: 17:00, Arrival: 17:25, Peak: Yes
+
+--------------------------------------------
+5. Shortest Route BEFORE delay (Student option 5, source 1, destination 4)
+--------------------------------------------
+Shortest route from Main Gate to Dormitory:
+  1 (Main Gate) -> 2 (Library) -> 3 (Cafeteria) -> 4 (Dormitory)
+  Total travel time: 14 min
+
+--------------------------------------------
+6. Shortest Route AFTER delay
+   (Apply 10 min delay to route 2, then search again)
+--------------------------------------------
+Applied 10 min delay to route 2 (Library to Cafeteria). New weight: 13 min.
+
+Shortest route from Main Gate to Dormitory:
+  1 (Main Gate) -> 6 (Admin Building) -> 4 (Dormitory)
+  Total travel time: 16 min
+
+--------------------------------------------
+7. Passenger Queue output
+   (Six passengers added to stop 2, then one boarded)
+--------------------------------------------
+--- Passenger Queues (6) ---
+Queue at Main Gate (stop 1), waiting: 0
+  (no passengers)
+Queue at Library (stop 2), waiting: 6
+  1. Ali
+  2. Bina
+  3. Chen
+  4. Dora
+  5. Eshan
+  6. Farah
+Queue at Cafeteria (stop 3), waiting: 0
+  (no passengers)
+Queue at Dormitory (stop 4), waiting: 0
+  (no passengers)
+Queue at Engineering Building (stop 5), waiting: 0
+  (no passengers)
+Queue at Admin Building (stop 6), waiting: 0
+  (no passengers)
+
+Board Passenger (Admin option 11, stop 2, bus 2):
+Ali boarded bus 2 at stop 2.
+
+--------------------------------------------
+8. Capacity Alert - enough case (bus 2 at stop 2)
+--------------------------------------------
+Capacity check for bus 2 at Library: waiting 5, free seats 24.
+Current bus capacity is enough.
+
+--------------------------------------------
+9. Capacity Alert - not-enough case (small bus 9 with 4 seats at stop 2)
+--------------------------------------------
+Capacity check for bus 9 at Library: waiting 5, free seats 4.
+Alert: Extra bus or larger bus recommended.
+
+--------------------------------------------
+10. Most Crowded Stop and Optimization Recommendation
+--------------------------------------------
+Most crowded stop: Library with 5 waiting passengers.
+
+--- Optimization Recommendations ---
+- Route 2 (Library to Cafeteria) has a delay. Check an alternative route.
+- Stop Library has many waiting passengers. Add an extra bus.
+- There are 2 peak-hour schedules. Run more frequent buses in peak hours.
+
+--------------------------------------------
+11. Save and Load output (Main Menu options 4 and 3)
+--------------------------------------------
+All data saved to the data folder.
+Load finished. Stops: 6, Buses: 3, Routes: 6, Schedules: 3, Queues: 6.
+
+--------------------------------------------
+12. Report generation output (Main Menu option 5)
+--------------------------------------------
+Report written to reports/report.txt.
+
+--------------------------------------------
+13. Invalid input handling
+--------------------------------------------
+When a letter is typed where a number is needed:
+Enter choice: Please enter a valid whole number.
+
+When a number outside the menu is typed:
+Enter choice: Invalid choice. Please try again.
+
+--------------------------------------------
+14. Visual App Run Instruction
+--------------------------------------------
+The optional visual companion dashboard is in the visual_app folder.
+The C++ console system remains the main deliverable.
+
+To run the dashboard with Node and npm:
+
+  cd visual_app
+  npm install
+  npm run dev
+
+Vite will print a local address, for example http://localhost:5173,
+which can be opened in a web browser.
+
+If npm is not installed, the already built dist folder can be served
+with Python instead:
+
+  python3 -m http.server 5173 -d dist
+
+Then open http://localhost:5173 in a web browser.
+
+Note on the dashboard route names:
+  Z52 and Z53 are the official route-board codes.
+  Z52 is shown as YNU Engineering Express.
+  Z53 is shown as YNU Campus Connector.
+  The simulation connector edge is used only to demonstrate route
+  optimization under an emergency delay. It is not an official route.
+
+End of sample output.
