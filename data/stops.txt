@@ -1,0 +1,6 @@
+1|Main Gate|0
+2|Library|0
+3|Cafeteria|0
+4|Dormitory|0
+5|Engineering Building|0
+6|Admin Building|0

@@ -1,0 +1,8 @@
+.DS_Store
+*.o
+*.out
+a.out
+campus_tracker
+campus_tracker_warn
+visual_app/node_modules/
+visual_app/.vite/
