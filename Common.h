@@ -40,6 +40,28 @@ inline std::string timeSlotToString(TimeSlot time) {
     return result;
 }
 
+// A function template, written in the same style taught in class.
+// It sorts an array of any data type from large to small.
+// The sorting method is selection sort. T is a general data type.
+template <typename T>
+void sortDescending(T arr[], int size) {
+    for (int i = 0; i < size - 1; i++) {
+        // Find the largest value in the rest of the array.
+        int maxIndex = i;
+        for (int j = i + 1; j < size; j++) {
+            if (arr[j] > arr[maxIndex]) {
+                maxIndex = j;
+            }
+        }
+        // Swap it to the front if needed.
+        if (maxIndex != i) {
+            T temp = arr[i];
+            arr[i] = arr[maxIndex];
+            arr[maxIndex] = temp;
+        }
+    }
+}
+
 // Maximum sizes for the fixed arrays used in the system.
 const int MAX_STOPS = 50;
 const int MAX_BUSES = 50;

@@ -5,7 +5,7 @@ export default function Header() {
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-xs uppercase tracking-[0.2em] text-brand-400">
-            School of Software | C++ Final Project
+            School of Software and Artificial Intelligence | C++ Final Project
           </p>
           <h1 className="mt-1 text-2xl font-semibold text-white md:text-3xl">
             Yunnan University Smart Campus Bus Tracker and Route Optimizer

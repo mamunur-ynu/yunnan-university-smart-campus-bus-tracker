@@ -1,6 +1,8 @@
 #include "CampusTransportSystem.h"
 #include <iostream>
 #include <fstream>
+#include <vector>
+#include <algorithm>
 
 // Constructor. All arrays start empty, so every count is zero.
 CampusTransportSystem::CampusTransportSystem() {
@@ -452,6 +454,56 @@ bool CampusTransportSystem::generateReport() const {
 
     report.close();
     return true;
+}
+
+// Show all routes sorted from fastest to slowest.
+// This uses the three main parts of STL: a container (vector), an
+// algorithm (sort), and an iterator to go through the container.
+void CampusTransportSystem::displayRoutesSortedByWeight() const {
+    std::cout << "--- Routes Sorted by Travel Time (fastest first) ---"
+              << std::endl;
+    if (routeCount == 0) {
+        std::cout << "No routes yet." << std::endl;
+        return;
+    }
+
+    // Container: copy the routes into an STL vector.
+    std::vector<Route> sortedRoutes;
+    for (int i = 0; i < routeCount; i++) {
+        sortedRoutes.push_back(routes[i]);
+    }
+
+    // Algorithm: std::sort uses the Route operator< (compare by edge weight).
+    std::sort(sortedRoutes.begin(), sortedRoutes.end());
+
+    // Iterator: go through the vector and print each route.
+    for (std::vector<Route>::const_iterator it = sortedRoutes.begin();
+         it != sortedRoutes.end(); ++it) {
+        std::cout << *it << std::endl;   // friend operator<<
+    }
+}
+
+// Show the bus capacities from largest to smallest.
+// This uses the sortDescending function template on an int array.
+void CampusTransportSystem::displayBusCapacitiesDescending() const {
+    std::cout << "--- Bus Capacities (largest first) ---" << std::endl;
+    if (busCount == 0) {
+        std::cout << "No buses yet." << std::endl;
+        return;
+    }
+
+    // Copy the capacities into a plain int array.
+    int capacities[MAX_BUSES];
+    for (int i = 0; i < busCount; i++) {
+        capacities[i] = buses[i].getCapacity();
+    }
+
+    // The function template sorts the int array from large to small.
+    sortDescending(capacities, busCount);
+
+    for (int i = 0; i < busCount; i++) {
+        std::cout << (i + 1) << ". " << capacities[i] << " seats" << std::endl;
+    }
 }
 
 // ----------------------- Sample data -----------------------

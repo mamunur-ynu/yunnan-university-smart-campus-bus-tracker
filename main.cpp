@@ -232,7 +232,9 @@ void printStudentMenu() {
     std::cout << "8. Show Capacity Alert" << std::endl;
     std::cout << "9. Display Most Crowded Stop" << std::endl;
     std::cout << "10. Show Optimization Recommendation" << std::endl;
-    std::cout << "11. Back to Main Menu" << std::endl;
+    std::cout << "11. Display Routes by Travel Time" << std::endl;
+    std::cout << "12. Display Bus Capacities (largest first)" << std::endl;
+    std::cout << "13. Back to Main Menu" << std::endl;
 }
 
 void runStudentMode(CampusTransportSystem& system) {
@@ -241,7 +243,7 @@ void runStudentMode(CampusTransportSystem& system) {
         int choice;
         if (!readInt("Enter choice: ", choice)) return;
 
-        if (choice == 11) {
+        if (choice == 13) {
             return;
         }
 
@@ -256,6 +258,8 @@ void runStudentMode(CampusTransportSystem& system) {
             case 8: doCapacityAlert(system); break;
             case 9: system.displayMostCrowdedStop(); break;
             case 10: system.recommendOptimization(); break;
+            case 11: system.displayRoutesSortedByWeight(); break;
+            case 12: system.displayBusCapacitiesDescending(); break;
             default:
                 std::cout << "Invalid choice. Please try again." << std::endl;
                 break;

@@ -1,76 +1,103 @@
-# Yunnan University Smart Campus Bus Tracker and Route Optimizer
+<div align="center">
 
-A C++ console-based campus bus tracking and route optimization system with an
-optional React TypeScript visual companion dashboard.
+# 🚍 Smart Campus Bus Tracker & Route Optimizer
 
-## Main C++ Features
+### A C++ object-oriented transport system with Dijkstra route optimization
 
-- Object oriented design (classes and objects)
-- Inheritance (Bus inherits from Vehicle)
-- Polymorphism (virtual functions through a base pointer)
-- Dijkstra shortest route search
-- Emergency delay handling that changes the shortest route
-- Passenger queue simulation (circular fixed-size array)
-- Bus capacity alert
-- Peak-hour schedule detection
-- File save and load system (plain text files)
-- System report generation
+Final course project — School of Software & Artificial Intelligence, **Yunnan University** (Chenggong campus)
 
-## Visual Dashboard Features
+[![Language](https://img.shields.io/badge/C%2B%2B-17-00599C)](#)
+[![Paradigm](https://img.shields.io/badge/design-OOP%20%2B%20STL-blue)](#)
+[![Algorithm](https://img.shields.io/badge/algorithm-Dijkstra-brightgreen)](#)
+[![Docs](https://img.shields.io/badge/report-46%20pages-lightgrey)](docs/YNU_Smart_Campus_Bus_Tracker_Final_Report.pdf)
 
-- Yunnan University campus map background
-- Campus bus route-board reference
-- Bilingual stop labels (English and Chinese)
-- Custom route names with the official route-board codes
-- Shortest route visualization using a Dijkstra function
-- Emergency delay route change
-- Passenger queue view
-- Capacity alerts
-- Data tables for stops, routes, buses, and schedules
+**Web companion:** [ynu-bus-tracker.netlify.app](https://ynu-bus-tracker.netlify.app) · [source](https://github.com/mamunur-ynu/ynu-bus-tracker-app)
 
-## How to Compile the C++ Program
+</div>
 
-```
-g++ -std=c++17 *.cpp -o campus_tracker
-```
+---
 
-## How to Run the C++ Program
+## 📌 Overview
 
-```
+The Yunnan University Chenggong campus runs a shuttle network (route-board lines **Z52** and **Z53**), but there is no system that tells a student the fastest way between two campus points, how crowded a stop is, or how a delay changes the best route.
+
+This project models that network as a **weighted directed graph** and solves it with **Dijkstra's algorithm**, wrapped in a menu-driven C++ console application built on classic OOP: inheritance, polymorphism, encapsulation, templates and the STL. A React/TypeScript dashboard renders the same model visually.
+
+## 🧠 Core features
+
+| Area | What it does |
+|---|---|
+| **Route optimization** | Dijkstra shortest path between any two campus stops, weighted by travel time |
+| **Emergency delays** | Adding a delay to an edge re-computes the optimal path, demonstrating dynamic re-routing |
+| **OOP design** | `Vehicle` → `Bus` inheritance, virtual functions called through a base pointer |
+| **Passenger queues** | Circular fixed-size array queue per stop, with enqueue/dequeue simulation |
+| **Capacity alerts** | Warns when a bus exceeds its safe load |
+| **Peak-hour detection** | Flags schedules falling inside morning/afternoon peak windows |
+| **Persistence** | `FileManager` saves and loads the full system state as plain text |
+| **Reporting** | Generates a formatted system report file |
+| **Templates + STL** | Generic helpers alongside `vector`, `map`, `queue` |
+
+## 🗺️ How it works
+
+<div align="center">
+
+| Class design | Route graph |
+|---|---|
+| <img src="docs/figures/fig_class_diagram.png" width="380"> | <img src="docs/figures/fig_graph_normal.png" width="380"> |
+
+| Dijkstra flow | Under emergency delay |
+|---|---|
+| <img src="docs/figures/fig_dijkstra_flow.png" width="380"> | <img src="docs/figures/fig_graph_delay.png" width="380"> |
+
+</div>
+
+The campus stops become graph nodes and the route-board segments become directed edges weighted by `travelTimeMinutes + delayMinutes`. When a delay is applied to the Library → Yuweitang segment, the search switches to the connector path — the shortest route changes from 26 to 27 minutes, proving the optimizer reacts to live conditions rather than following a fixed timetable.
+
+## 🖥️ Console application
+
+<div align="center"><img src="docs/figures/fig_console.png" width="620"></div>
+
+A menu-driven interface exposes every subsystem: view stops and routes, search a shortest route, apply a delay, board and alight passengers, check capacity alerts, inspect schedules, and save/load the system state.
+
+## 🚀 Build & run
+
+```bash
+g++ -std=c++17 -Wall -Wextra -o campus_tracker *.cpp
 ./campus_tracker
 ```
 
-## How to Run the Warning Check
+Any C++17 compiler works (g++, clang++, MSVC). No external dependencies.
+
+## 📁 Repository structure
 
 ```
-g++ -std=c++17 -Wall *.cpp -o campus_tracker_warn
+Vehicle.h / .cpp                base class for all vehicles
+Bus.h / .cpp                    derived class, overrides virtual behaviour
+Stop.h / .cpp                   campus stop (bilingual names, coordinates)
+Route.h / .cpp                  directed edge with travel time and delay
+Schedule.h / .cpp               departure/arrival time slots
+PassengerQueue.h / .cpp         circular array queue per stop
+CampusTransportSystem.h / .cpp  core controller + Dijkstra implementation
+FileManager.h / .cpp            save / load / report generation
+Common.h                        shared constants and helpers
+main.cpp                        menu-driven entry point
+data/                           saved system state
+reports/                        generated reports
+docs/                           report, figures, test cases, sample output
+visual_app/                     React + TypeScript visual dashboard
 ```
 
-## How to View the Visual Dashboard Without npm
+## 📚 Documentation
 
-The dashboard is already built in `visual_app/dist`, so it can be viewed
-without installing anything except Python.
+- **[Full project report (PDF, 46 pages)](docs/YNU_Smart_Campus_Bus_Tracker_Final_Report.pdf)** — design, algorithm analysis, testing, figures and references
+- [Test cases](docs/test_cases.md) · [Sample output](docs/sample_output.txt)
 
-```
-cd visual_app
-python3 -m http.server 5173 -d dist
-```
+## 🌐 Web companion
 
-Then open:
+The same model, rebuilt as a live full-stack web app: cloud database, real-time sync, a 3D campus city view, and an AI assistant that calls the route engine as a tool.
 
-```
-http://localhost:5173
-```
+**→ [ynu-bus-tracker.netlify.app](https://ynu-bus-tracker.netlify.app)** · [repository](https://github.com/mamunur-ynu/ynu-bus-tracker-app)
 
-## How to Run the Visual Dashboard With npm
+## 👤 Author
 
-```
-cd visual_app
-npm install
-npm run dev
-```
-
-## Note
-
-The C++ console system is the main implementation of this project. The React
-TypeScript dashboard is an optional visual companion.
+**MAMUN MD MAMUNUR RASHID** — Artificial Intelligence, Yunnan University

@@ -84,6 +84,14 @@ public:
     // Give simple route and service recommendations.
     void recommendOptimization() const;
 
+    // Show all routes sorted from fastest to slowest.
+    // This uses an STL vector, an iterator, and std::sort.
+    void displayRoutesSortedByWeight() const;
+
+    // Show the bus capacities from largest to smallest.
+    // This uses the sortDescending function template on an int array.
+    void displayBusCapacitiesDescending() const;
+
     // Save every data array to its file inside the data folder.
     bool saveAll() const;
 

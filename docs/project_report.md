@@ -2,7 +2,7 @@
 
 Final Course Report
 
-School of Software, Yunnan University
+School of Software and Artificial Intelligence, Yunnan University
 
 ## Cover Information
 
@@ -421,7 +421,7 @@ original route-board codes.
 
 ## References
 
-1. Course lecture slides, C++ Programming, School of Software, Yunnan
+1. Course lecture slides, C++ Programming, School of Software and Artificial Intelligence, Yunnan
    University (Chapters on Data Types, Operators, Program Flow Structures,
    Arrays, Functions, Pointers, Structures, References, Classes and Objects,
    Inheritance, and Polymorphism).
